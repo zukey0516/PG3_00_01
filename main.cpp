@@ -3,9 +3,6 @@
 
 int main()
 {
-	// ソースコード追加
-	SetConsoleOutputCP(65001);
-
 	// 文字列
 	char str[] = "ソ";
 
