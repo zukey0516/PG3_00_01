@@ -6,21 +6,21 @@
 typedef void (*pfunc)(int, int);
 
 // 予想に対する結果を表示する関数
-void DispResult(int answer_, int dice_)
+auto DispResult = [](int answer_, int dice_)
 {
-	// 当たっていた場合
-	if (dice_ % 2 == answer_)
-	{
-		printf("サイコロの目は%dです\n", dice_);
-		printf("正解\n");
-	}
-	// 外れていた場合
-	else
-	{
-		printf("サイコロの目は%dです\n", dice_);
-		printf("不正解\n");
-	}
-}
+		// 当たっていた場合
+		if (dice_ % 2 == answer_)
+		{
+			printf("サイコロの目は%dです\n", dice_);
+			printf("正解\n");
+		}
+		// 外れていた場合
+		else
+		{
+			printf("サイコロの目は%dです\n", dice_);
+			printf("不正解\n");
+		}
+};
 
 void SetTimeOut(pfunc p, int answer_, int dice_)
 {
@@ -28,6 +28,7 @@ void SetTimeOut(pfunc p, int answer_, int dice_)
 	Sleep(3 * 1000);
 	p(answer_, dice_);
 }
+
 
 int main()
 {
@@ -58,6 +59,4 @@ int main()
 
 	// サイコロの目を表示
 	SetTimeOut(p, answer, dice);
-
-	return 0;
 }
