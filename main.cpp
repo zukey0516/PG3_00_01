@@ -1,13 +1,15 @@
 #include "iostream"
 #include "windows.h"
+#include "Enemy.h"
 
 int main()
 {
-	// 文字列
-	char str[] = "ソ";
+	Enemy* enemy = new Enemy();
 
-	// 文字表示
-	printf("%s",str);
+	enemy->Update();
 
+	enemy->Draw();
+
+	delete enemy;
 	return 0;
 }
