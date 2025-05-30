@@ -1,24 +1,24 @@
 #include "iostream"
 #include "windows.h"
-#include "DeathEater.h"
-#include "Dementor.h"
-#include "Lord.h"
+#include "Animal.h"
+#include "Raccoon.h"
+#include "Baboon.h"
 
 int main()
 {
 	// 初期化
-	DeathEater* deathEaters[3]{};
+	Animal* animal[3]{};
 
 	// インスタンス生成
 	for(int i = 0; i < 3; i++)
 	{
 		if (i < 1)
 		{
-			deathEaters[i] = new Dementor();
+			animal[i] = new Raccoon();
 		}
 		else
 		{
-			deathEaters[i] = new Lord();
+			animal[i] = new Baboon();
 		}
 	}
 
@@ -27,18 +27,18 @@ int main()
 	{
 		if (i < 1)
 		{
-			deathEaters[i]->Attack("Dementor");
+			animal[i]->Attack("アライグマ");
 		}
 		else
 		{
-			deathEaters[i]->Attack("Load");
+			animal[i]->Attack("マントヒヒ");
 		}
 	}
 
 	// 解放
 	for(int i = 0; i < 2; i++)
 	{
-		deathEaters[i]->~DeathEater();
+		animal[i]->~Animal();
 	}
 
 	return 0;
